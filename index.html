@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GG Pong — an original browser Pong arcade with solo and local two-player modes."
+    />
+    <meta name="theme-color" content="#020d18" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>GG Pong — Original Web Arcade</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to game</a>
+
+    <main id="main-content" class="app-shell">
+      <section id="menu-screen" class="screen menu-screen" aria-labelledby="game-title">
+        <div class="launch-panel">
+          <h1 id="game-title" class="game-title" aria-label="GG Pong">
+            <span class="title-gg">GG</span>
+            <span class="title-pong">PONG</span>
+          </h1>
+
+          <nav class="main-menu" aria-label="Game menu">
+            <button class="menu-item is-selected" type="button" data-menu-action="solo">
+              <span class="menu-cursor" aria-hidden="true"></span>
+              Solo vs CPU
+            </button>
+            <button class="menu-item" type="button" data-menu-action="versus">
+              <span class="menu-cursor" aria-hidden="true"></span>
+              2 Player
+            </button>
+            <button class="menu-item" type="button" data-menu-action="how-to">
+              <span class="menu-cursor" aria-hidden="true"></span>
+              How to Play
+            </button>
+            <button class="menu-item" type="button" data-menu-action="settings">
+              <span class="menu-cursor" aria-hidden="true"></span>
+              Settings
+            </button>
+          </nav>
+        </div>
+
+        <div class="preview-column">
+          <div class="preview-toolbar">
+            <button
+              id="menu-sound-button"
+              class="icon-button"
+              type="button"
+              aria-label="Mute sound"
+              aria-pressed="false"
+            >
+              <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+                <path d="M16 8.5c1.2 1.2 1.2 5.8 0 7M18.5 6c2.6 2.7 2.6 9.3 0 12"></path>
+              </svg>
+              <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+                <path d="m16 9 5 6M21 9l-5 6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="arena-frame preview-frame">
+            <canvas
+              id="preview-canvas"
+              width="960"
+              height="600"
+              aria-label="Animated preview of a Pong match"
+            >
+              Animated Pong match preview.
+            </canvas>
+            <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-tr" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-bl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+          </div>
+
+          <div class="record-strip" aria-label="Local records">
+            <span>Best rally <strong id="menu-best-rally">00</strong></span>
+            <span class="record-dot" aria-hidden="true"></span>
+            <span>Wins <strong id="menu-wins">00</strong></span>
+          </div>
+        </div>
+
+        <footer class="menu-footer">
+          <p class="key-hint"><kbd>↑↓</kbd> Move <span aria-hidden="true">•</span> <kbd>Enter</kbd> Select</p>
+          <p class="arcade-signoff">
+            <span class="arcade-signoff-label">Original Web Arcade</span>
+            <a href="https://github.com/giangeralcus/gg-pong" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="https://www.instagram.com/giangeralcus/" target="_blank" rel="noopener noreferrer">
+              @giangeralcus
+            </a>
+          </p>
+          <p class="version-label">v1.0.0</p>
+        </footer>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" aria-labelledby="match-heading" hidden>
+        <header class="game-toolbar">
+          <div>
+            <p id="match-kicker" class="match-kicker">Solo vs CPU</p>
+            <h2 id="match-heading">Match to <span id="match-target">7</span></h2>
+          </div>
+          <div class="toolbar-actions">
+            <button id="pause-button" class="utility-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>
+              Pause
+            </button>
+            <button
+              id="game-sound-button"
+              class="icon-button"
+              type="button"
+              aria-label="Mute sound"
+              aria-pressed="false"
+            >
+              <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+                <path d="M16 8.5c1.2 1.2 1.2 5.8 0 7M18.5 6c2.6 2.7 2.6 9.3 0 12"></path>
+              </svg>
+              <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+                <path d="m16 9 5 6M21 9l-5 6"></path>
+              </svg>
+            </button>
+            <button id="exit-button" class="icon-button" type="button" aria-label="Exit to menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14 6-6 6 6 6M8 12h11"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="arena-frame game-frame">
+          <canvas
+            id="game-canvas"
+            width="960"
+            height="600"
+            tabindex="0"
+            aria-label="GG Pong play arena. Use W and S or the arrow keys to move."
+          >
+            GG Pong requires a browser with Canvas support.
+          </canvas>
+          <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner-tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner-bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+
+          <div id="pause-overlay" class="arena-overlay" hidden>
+            <p class="overlay-label">Match paused</p>
+            <h3>Take five.</h3>
+            <div class="overlay-actions">
+              <button id="resume-button" class="primary-button" type="button">Resume</button>
+              <button id="pause-menu-button" class="secondary-button" type="button">Main menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-status" aria-label="Live match status">
+          <span>Rally <strong id="live-rally">00</strong></span>
+          <span>Best <strong id="live-best-rally">00</strong></span>
+          <span id="control-summary">W/S or ↑/↓ to move</span>
+        </div>
+
+        <div id="touch-controls" class="touch-controls" aria-label="Touch game controls">
+          <div class="touch-player touch-player-one">
+            <span>P1</span>
+            <button type="button" data-touch-key="w" aria-label="Move player one up">▲</button>
+            <button type="button" data-touch-key="s" aria-label="Move player one down">▼</button>
+          </div>
+          <div id="touch-player-two" class="touch-player touch-player-two">
+            <span>P2</span>
+            <button type="button" data-touch-key="arrowup" aria-label="Move player two up">▲</button>
+            <button type="button" data-touch-key="arrowdown" aria-label="Move player two down">▼</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p id="live-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <dialog id="how-to-dialog" class="arcade-dialog" aria-labelledby="how-to-title">
+      <form method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="dialog-index">01 / Manual</p>
+            <h2 id="how-to-title">How to Play</h2>
+          </div>
+          <button class="dialog-close" value="close" aria-label="Close how to play">×</button>
+        </div>
+        <div class="how-grid">
+          <article>
+            <span class="how-number">01</span>
+            <h3>Return</h3>
+            <p>Meet the ball with your paddle. Moving as you connect adds a little spin.</p>
+          </article>
+          <article>
+            <span class="how-number">02</span>
+            <h3>Score</h3>
+            <p>Send the ball past the other paddle. First player to the match target wins.</p>
+          </article>
+          <article>
+            <span class="how-number">03</span>
+            <h3>Rally</h3>
+            <p>Every return—and every second without a goal—speeds up the ball. Your best is saved locally.</p>
+          </article>
+        </div>
+        <div class="control-table" aria-label="Game controls">
+          <div><span>Player 1</span><kbd>W</kbd><kbd>S</kbd></div>
+          <div><span>Player 2 / Solo</span><kbd>↑</kbd><kbd>↓</kbd></div>
+          <div><span>Pause / Mute</span><kbd>P</kbd><kbd>M</kbd></div>
+        </div>
+        <button class="primary-button dialog-confirm" value="close">Got it</button>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" class="arcade-dialog settings-dialog" aria-labelledby="settings-title">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="dialog-index">02 / Cabinet</p>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button class="dialog-close" value="cancel" aria-label="Close settings">×</button>
+        </div>
+
+        <label class="setting-row">
+          <span>
+            <strong>CPU difficulty</strong>
+            <small>Reaction speed and tracking error</small>
+          </span>
+          <select id="difficulty-select" name="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <fieldset class="setting-row target-setting">
+          <legend>
+            <strong>Match target</strong>
+            <small>First player to this score wins</small>
+          </legend>
+          <div class="segmented-control">
+            <label><input type="radio" name="target" value="5" /><span>5</span></label>
+            <label><input type="radio" name="target" value="7" /><span>7</span></label>
+            <label><input type="radio" name="target" value="11" /><span>11</span></label>
+          </div>
+        </fieldset>
+
+        <label class="setting-row toggle-setting">
+          <span>
+            <strong>Arcade sound</strong>
+            <small>Synthesized locally, no audio files</small>
+          </span>
+          <input id="sound-toggle" type="checkbox" name="sound" />
+        </label>
+
+        <button class="primary-button dialog-confirm" value="save">Save settings</button>
+      </form>
+    </dialog>
+
+    <dialog id="result-dialog" class="arcade-dialog result-dialog" aria-labelledby="result-title">
+      <div class="result-mark" aria-hidden="true">GG</div>
+      <p id="result-kicker" class="dialog-index">Match complete</p>
+      <h2 id="result-title">Player 1 wins</h2>
+      <p id="result-score" class="result-score">7 — 4</p>
+      <p id="result-detail" class="result-detail">Best rally: 12</p>
+      <div class="result-actions">
+        <button id="rematch-button" class="primary-button" type="button">Rematch</button>
+        <button id="result-menu-button" class="secondary-button" type="button">Main menu</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

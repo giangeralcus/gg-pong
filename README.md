@@ -3,6 +3,9 @@
 A browser Pong arcade with solo CPU and local two-player modes, a keyboard-first
 cabinet menu, and synthesized Web Audio sound.
 
+This game covers just the simple basics — feel free to fork it and continue
+developing it however you like.
+
 ## Play
 
 - Live site: <https://giangeralcus.github.io/gg-pong/>

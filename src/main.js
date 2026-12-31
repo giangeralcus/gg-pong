@@ -4,7 +4,11 @@ import '@fontsource/space-mono/latin-700.css';
 import './style.css';
 
 import { ArcadeAudio } from './game/audio.js';
-import { isInteractiveControl, isMovementActivationKey } from './game/controls.js';
+import {
+  isInteractiveControl,
+  isMovementActivationKey,
+  shouldIgnoreGameShortcut,
+} from './game/controls.js';
 import { PongGame } from './game/PongGame.js';
 import { formatCounter } from './game/physics.js';
 import {
@@ -179,7 +183,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
 
-  if (isInteractiveControl(event.target)) return;
+  if (shouldIgnoreGameShortcut(event.target, key)) return;
 
   if (['w', 's', 'arrowup', 'arrowdown', ' ', 'p', 'm'].includes(key)) {
     event.preventDefault();
@@ -315,8 +319,11 @@ function handlePhaseChange(phase) {
   if (phase === 'paused') {
     announce('Match paused.');
     requestAnimationFrame(() => elements.resumeButton.focus());
-  } else if (phase === 'playing') {
-    if (!isInteractiveControl(document.activeElement)) elements.gameCanvas.focus();
+  } else if (phase === 'playing' || phase === 'serve') {
+    const focusInHiddenPause = elements.pauseOverlay.contains(document.activeElement);
+    if (focusInHiddenPause || !isInteractiveControl(document.activeElement)) {
+      elements.gameCanvas.focus();
+    }
   }
 }
 

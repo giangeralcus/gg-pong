@@ -1,8 +1,7 @@
 # GG Pong
 
-An original, browser-first Pong arcade: fast to open, easy to share, and built
-with the clear keyboard-first menu language of classic Tetris and Snake
-launchers without copying their art or source.
+A browser Pong arcade with solo CPU and local two-player modes, a keyboard-first
+cabinet menu, and synthesized Web Audio sound.
 
 ## Play
 
@@ -12,7 +11,7 @@ launchers without copying their art or source.
 - Solo: move with `W` / `S` or `Arrow Up` / `Arrow Down`.
 - Two player: Player 1 uses `W` / `S`; Player 2 uses the arrow keys.
 - Touch/pointer: drag on the left or right half of the arena.
-- Pause with `P`, `Space`, or `Esc`; press `Esc` again from the pause screen to leave.
+- Pause with `P`, `Space`, or `Esc` (press `Esc` again while paused to leave); mute with `M`.
 
 First to the configured target wins. Every paddle return increases the rally;
 the ball also accelerates continuously until somebody scores. The longest
@@ -27,7 +26,7 @@ rally and local match record persist in the browser.
 - Continuous no-goal acceleration plus a small boost on every paddle return.
 - Keyboard-navigable launcher plus mouse, touch, and pointer controls.
 - Pause, mute, synthesized arcade sound, and responsive layout.
-- No game engine, no copied source, and no runtime service dependency.
+- Vanilla JavaScript, Canvas, and Web Audio with no external runtime services.
 
 ## Development
 
@@ -47,11 +46,10 @@ npm run check
 The site is deployed from `main` with the GitHub Pages workflow in
 `.github/workflows/pages.yml`.
 
-## Originality
+## Notes & Credits
 
-This repository was implemented from scratch. Public Pong repositories were
-used only to audit common feature conventions; no source was copied. The full
-reference and dependency record is in [ORIGINALITY.md](./ORIGINALITY.md).
+Implementation notes, font attributions, and asset credits are in
+[ORIGINALITY.md](./ORIGINALITY.md).
 
 ## License
 

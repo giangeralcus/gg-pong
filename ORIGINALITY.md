@@ -14,7 +14,7 @@ runtime with Web Audio oscillators instead of shipping audio files.
 
 ## Credits & Licenses
 
-- **Code:** [MIT License](./LICENSE) © 2026 Gian.
+- **Code:** [MIT License](./LICENSE) © 2026 Gian Geralcus.
 - **Fonts:** Press Start 2P (`@fontsource/press-start-2p`) and Space Mono
   (`@fontsource/space-mono`), distributed under the SIL Open Font License 1.1.
 - **Artwork:** `assets/arcade-surface.png` and

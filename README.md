@@ -6,6 +6,8 @@ cabinet menu, and synthesized Web Audio sound.
 This game covers just the simple basics — feel free to fork it and continue
 developing it however you like.
 
+Made by **Gian Geralcus** · [GitHub](https://github.com/giangeralcus) · [Instagram @giangeralcus](https://www.instagram.com/giangeralcus/)
+
 ## Play
 
 - Live site: <https://giangeralcus.github.io/gg-pong/>
@@ -56,4 +58,4 @@ Implementation notes, font attributions, and asset credits are in
 
 ## License
 
-MIT © 2026 Gian.
+MIT © 2026 Gian Geralcus.
